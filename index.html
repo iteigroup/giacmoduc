@@ -15,30 +15,46 @@ header{justify-content:space-between;padding:26px 0}
 a{color:inherit;text-decoration:none;font-weight:600;font-size:14px}
 a:hover{text-decoration:underline}
 nav{gap:32px}
-nav a:last-child{border:1px solid #bccde4;border-radius:30px;padding:12px 18px}
-main{display:grid;grid-template-columns:52% 48%;align-items:center;padding:32px 0 64px}
+nav a:last-child{border:1px solid #afc6ea;border-radius:32px;padding:12px 18px}
+main{display:grid;grid-template-columns:54% 46%;align-items:center;padding:30px 0 60px}
 article{padding-right:6%}
-small{font-weight:bold;letter-spacing:1.6px;color:#1255be}
-small:before{content:"";width:29px;height:19px;background:linear-gradient(#171717 33%,#e53335 33% 66%,#ffcd20 66%);border-radius:3px}
-h1{font-size:clamp(36px,4.9vw,66px);line-height:1.12;letter-spacing:-.055em;margin:24px 0}
-span{color:#145adb}
-p{color:#48617e;line-height:1.65;font-size:18px;max-width:480px}
-time{display:flex;align-items:center;gap:12px;margin:32px 0;font-size:18px;font-weight:bold}
-button{cursor:pointer;background:#1158db;color:white;font:bold 17px Arial;border:none;padding:19px 26px;border-radius:40px;box-shadow:0 10px 24px #125bdd30}
-button:hover{background:#073da1}
-button b{margin-left:14px;font-size:22px}
-img{width:100%;border-radius:32px;display:block}
-section{border-top:1px solid #d3dfef;padding:28px 0 60px}
-h2{font-size:32px;letter-spacing:-1px}
-details{border-bottom:1px solid #d3dfef;padding:20px 0}
-summary{font-size:18px;font-weight:bold;cursor:pointer}
-details p{max-width:720px}
-@media(max-width:780px){
-main{grid-template-columns:1fr;gap:32px;padding:20px 0 36px}
-article{padding:0}nav a:first-child{display:none}
-h1{font-size:9.5vw}p,time{font-size:16px}time{margin:22px 0;gap:7px}
-button{width:100%;justify-content:center;padding:16px 8px}
-header{padding:18px 0}.brand{width:min(48vw,184px)}small{font-size:12px}
+small{color:#1351b4;letter-spacing:1.5px;font-weight:bold}
+small:before{content:"";width:28px;height:18px;background:linear-gradient(#111 33%,#eb222d 33% 66%,#fc0 66%);border-radius:3px}
+h1{font-size:clamp(36px,5.4vw,72px);line-height:1.15;color:#092d83;letter-spacing:-.055em;margin:24px 0 10px}
+h1 b{display:inline-block;vertical-align:middle;transform:rotate(-4deg);font-size:.46em;letter-spacing:-.03em;color:white;background:#da1627;padding:.25em .45em;border-radius:.35em}
+h1 span{display:block;font-size:.83em;color:#007744}
+em{font-weight:bold;color:#1153b7;font-size:clamp(18px,2vw,27px)}
+p,li{color:#3d5471;line-height:1.6}
+article p{max-width:495px;font-size:17px}
+time{display:block;margin:24px 0;font-weight:bold;font-size:18px}
+time strong{color:#d41628}
+.cta{display:inline-flex;padding:17px 25px;border-radius:40px;background:#114fc7;color:white;font-size:16px;box-shadow:0 8px 18px #0947c426}
+.cta:hover{background:#083893;text-decoration:none}
+.note{font-size:14px;margin:15px 0 0}
+main img{width:100%;border-radius:30px;display:block}
+section{border-top:1px solid #cdddeb;padding:36px 0 44px}
+h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.04em;color:#092d83;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 6%}
+h3{margin:0;font-size:20px}
+.grid p{margin:7px 0 0}
+#noi-dung{counter-reset:item}
+#noi-dung article{padding:2px 0 0 58px;position:relative}
+#noi-dung article:before{counter-increment:item;content:counter(item,decimal-leading-zero);position:absolute;left:0;top:0;background:#daf4ea;color:#00734a;font-weight:bold;padding:12px;border-radius:50%}
+#khach-moi article{border-left:3px solid #175ed3;padding-left:20px}
+li{margin-bottom:8px}
+li::marker{color:#007744}
+@media(max-width:800px){
+nav a:not(:last-child){display:none}
+.brand{width:min(46vw,180px)}
+header{padding:18px 0}
+main,.grid{grid-template-columns:1fr;gap:26px}
+main{padding:18px 0 35px}
+article{padding:0}
+h1{font-size:min(10.6vw,64px);margin-top:18px}
+small{font-size:11px;letter-spacing:1px}
+time,article p{font-size:16px}
+.cta{width:100%;justify-content:center}
+.note{text-align:center}
 }
 </style>
 </head>
@@ -68,37 +84,59 @@ M1234 46H1303Q1354 46 1354 105Q1354 166 1303 166L1269 162V216H1234ZM1269 77V133H
 <circle cx="1393" cy="49" r="28" fill="none" stroke="#337f70" stroke-width="6"/>
 <path fill="#337f70" fill-rule="evenodd" d="M1381 32H1395Q1412 32 1403 49L1400 51L1407 65H1399L1392 52H1388V65H1381ZM1388 38V46H1395Q1402 42 1395 38Z"/>
 </svg>
-<nav><a href="#chuong-trinh">Chương trình</a><a href="#lich">Lưu lịch <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13 13 3M3 3H13V13"/></svg></a></nav>
+<nav><a href="#noi-dung">Nội dung</a><a href="#khach-moi">Khách mời</a><a href="#tham-du">Tham dự</a></nav>
 </header>
 <main>
 <article>
-<small>GIẤC MƠ ĐỨC SỐ 65</small>
-<h1>Chọn đúng nghề<br><span>Mở đúng tương lai</span></h1>
-<p>Cùng EI Group tìm hiểu các ngành nghề tại Đức và cách chọn hướng đi phù hợp với sở thích, năng lực của bạn.</p>
-<time datetime="2026-12-19T19:30:00+07:00">
-<svg width="24" height="24" viewBox="0 0 24 24" stroke="#145adb" fill="none" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2v6m8-6v6"/></svg>
-19h30 · Thứ Bảy, 19/12/2026</time>
-<form action="/meet" method="post" target="_blank">
-<button><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><rect x="1" y="5" width="14" height="14" rx="3"/><path d="M17 9l6-4v14l-6-4z"/></svg>Tham gia Google Meet <b><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13 13 3M3 3H13V13"/></svg></b></button>
-</form>
+<small>TRỰC TUYẾN QUA ZOOM</small>
+<h1>Giấc mơ Đức <b>Số 65</b><span>Hành trình đến Đức</span></h1>
+<em>Niềm tin từ những thành công</em>
+<p>Học nghề hay đi làm tại Đức? Cùng chuyên gia và học viên đang sống tại Đức tìm hiểu hai lộ trình qua những câu chuyện thực tế.</p>
+<time datetime="2026-12-19T19:30:00+07:00"><strong>19h30</strong> · Thứ Bảy, 19/12/2026</time>
+<a class="cta" href="#tham-du">Lưu lịch Google Calendar →</a>
+<p class="note">Giờ Việt Nam · Đường dẫn đăng ký đang được cập nhật.</p>
 </article>
-<img src="/students.png" alt="Hai bạn trẻ trước Cổng Brandenburg tại Berlin">
+<img src="/students.png" alt="Đầu bếp và kỹ thuật viên trước Cổng Brandenburg tại Berlin">
 </main>
-<section id="chuong-trinh">
-<h2>Thông tin chương trình</h2>
-<details><summary>Chương trình dành cho ai?</summary><p>Học sinh, sinh viên và phụ huynh đang tìm hiểu về học nghề tại Đức đều có thể tham gia.</p></details>
-<details><summary>Nên chuẩn bị gì trước buổi gặp?</summary><p>Hãy ghi lại những ngành bạn đang cân nhắc và câu hỏi về công việc hằng ngày, yêu cầu tiếng Đức hoặc điều kiện học nghề.</p></details>
-<details><summary>Tham gia bằng cách nào?</summary><p>Đến 19h30 giờ Việt Nam, hãy bấm “Tham gia Google Meet” trên trang này. Mỗi lần bấm, hệ thống ghi lại thời điểm để thống kê lượt truy cập.</p></details>
+<section id="noi-dung">
+<h2>Nội dung nổi bật</h2>
+<div class="grid">
+<article><h3>Hai lộ trình đến Đức</h3><p>So sánh du học nghề (Ausbildung) và lao động chuyên môn (Skilled Worker theo §18a, §18b).</p></article>
+<article><h3>Trải nghiệm của học viên</h3><p>Nghe học viên kể về những ngày đầu học nghề và làm việc tại Đức.</p></article>
+<article><h3>Điều kiện và chi phí</h3><p>Tìm hiểu các bước chuẩn bị, chi phí và cơ hội phát triển sự nghiệp lâu dài ở Đức.</p></article>
+<article><h3>Hỏi đáp trực tiếp</h3><p>Trao đổi với chuyên gia về lộ trình phù hợp với trình độ và mục tiêu của bạn.</p></article>
+</div>
+</section>
+<section id="khach-moi">
+<h2>Khách mời đồng hành</h2>
+<div class="grid">
+<article><h3>Thầy Nguyễn Trọng Hòa</h3><p>Chủ tịch Học viện Giáo dục Karma, chuyên gia hướng nghiệp.</p></article>
+<article><h3>Anh Phạm Huy Tịnh</h3><p>Giám đốc thị trường Skilled Worker.</p></article>
+<article><h3>Học viên đang học nghề tại Đức</h3><p>Chia sẻ hành trình học tập và trải nghiệm thực tế.</p></article>
+<article><h3>Học viên đang làm việc tại Đức</h3><p>Chia sẻ kinh nghiệm làm việc và phát triển sự nghiệp theo diện Skilled Worker.</p></article>
+</div>
+</section>
+<section id="tham-du">
+<h2>Đối tượng tham gia</h2>
+<ul>
+<li>Học sinh lớp 10, 11, 12.</li>
+<li>Phụ huynh quan tâm đến du học nghề Đức.</li>
+<li>Sinh viên và người đã tốt nghiệp cao đẳng, đại học.</li>
+</ul>
+<p>Chương trình diễn ra trực tuyến qua Zoom lúc 19h30 ngày 19/12/2026 (giờ Việt Nam).</p>
+<a class="cta" href="#">Lưu lịch Google Calendar →</a>
 </section>
 <script>
 const calendar = new URL('https://calendar.google.com/calendar/render');
 calendar.search = new URLSearchParams({
-  action:'TEMPLATE', text:'Giấc mơ Đức số 65 – EI Group',
-  dates:'20261219T123000Z/20261219T123000Z', details:location.origin
+  action:'TEMPLATE', text:'Giấc mơ Đức số 65 – Hành trình đến Đức',
+  dates:'20261219T123000Z/20261219T123000Z', location:'Zoom', details:location.origin
 });
-const link = document.querySelector('a[href="#lich"]');
-link.href = calendar;
-link.target = '_blank';
+for (const link of document.querySelectorAll('.cta')) {
+  link.href = calendar;
+  link.target = '_blank';
+  link.rel = 'noopener';
+}
 </script>
 </body>
 </html>
