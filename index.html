@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giấc mơ Đức số 65 | EI Group</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#102951;font:16px Arial,sans-serif;background:#f6faff}
+header,main,section{width:min(90%,1200px);margin:auto}
+header,nav,button,a,small{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;padding:26px 0}
+strong{font-size:24px;letter-spacing:-1px;color:#007962}
+strong b{color:#0d5077}
+a{color:inherit;text-decoration:none;font-weight:600;font-size:14px}
+a:hover{text-decoration:underline}
+nav{gap:32px}
+nav a:last-child{border:1px solid #bccde4;border-radius:30px;padding:12px 18px}
+main{display:grid;grid-template-columns:52% 48%;align-items:center;padding:32px 0 64px}
+article{padding-right:6%}
+small{font-weight:bold;letter-spacing:1.6px;color:#1255be}
+small:before{content:"";width:29px;height:19px;background:linear-gradient(#171717 33%,#e53335 33% 66%,#ffcd20 66%);border-radius:3px}
+h1{font-size:clamp(36px,4.9vw,66px);line-height:1.12;letter-spacing:-.055em;margin:24px 0}
+span{color:#145adb}
+p{color:#48617e;line-height:1.65;font-size:18px;max-width:480px}
+time{display:flex;align-items:center;gap:12px;margin:32px 0;font-size:18px;font-weight:bold}
+button{cursor:pointer;background:#1158db;color:white;font:bold 17px Arial;border:none;padding:19px 26px;border-radius:40px;box-shadow:0 10px 24px #125bdd30}
+button:hover{background:#073da1}
+button b{margin-left:14px;font-size:22px}
+img{width:100%;border-radius:32px;display:block}
+section{border-top:1px solid #d3dfef;padding:28px 0 60px}
+h2{font-size:32px;letter-spacing:-1px}
+details{border-bottom:1px solid #d3dfef;padding:20px 0}
+summary{font-size:18px;font-weight:bold;cursor:pointer}
+details p{max-width:720px}
+@media(max-width:780px){
+main{grid-template-columns:1fr;gap:32px;padding:20px 0 36px}
+article{padding:0}nav a:first-child{display:none}
+h1{font-size:9.5vw}p,time{font-size:16px}time{margin:22px 0;gap:7px}
+button{width:100%;justify-content:center;padding:16px 8px}
+header{padding:18px 0}strong{font-size:20px}small{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+<strong><b>EI</b> GROUP</strong>
+<nav><a href="#chuong-trinh">Chương trình</a><a href="#lich">Lưu lịch ↗</a></nav>
+</header>
+<main>
+<article>
+<small>GIẤC MƠ ĐỨC SỐ 65</small>
+<h1>Chọn đúng nghề<br><span>Mở đúng tương lai</span></h1>
+<p>Cùng EI Group tìm hiểu các ngành nghề tại Đức và cách chọn hướng đi phù hợp với sở thích, năng lực của bạn.</p>
+<time datetime="2026-12-19T19:30:00+07:00">
+<svg width="24" height="24" viewBox="0 0 24 24" stroke="#145adb" fill="none" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2v6m8-6v6"/></svg>
+19h30 · Thứ Bảy, 19/12/2026</time>
+<form action="/meet" method="post" target="_blank">
+<button><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><rect x="1" y="5" width="14" height="14" rx="3"/><path d="M17 9l6-4v14l-6-4z"/></svg>Tham gia Google Meet <b>↗</b></button>
+</form>
+</article>
+<img src="/students.png" alt="Hai bạn trẻ trước Cổng Brandenburg tại Berlin">
+</main>
+<section id="chuong-trinh">
+<h2>Thông tin chương trình</h2>
+<details><summary>Chương trình dành cho ai?</summary><p>Học sinh, sinh viên và phụ huynh đang tìm hiểu về học nghề tại Đức đều có thể tham gia.</p></details>
+<details><summary>Nên chuẩn bị gì trước buổi gặp?</summary><p>Hãy ghi lại những ngành bạn đang cân nhắc và câu hỏi về công việc hằng ngày, yêu cầu tiếng Đức hoặc điều kiện học nghề.</p></details>
+<details><summary>Tham gia bằng cách nào?</summary><p>Đến 19h30 giờ Việt Nam, hãy bấm “Tham gia Google Meet” trên trang này. Mỗi lần bấm, hệ thống ghi lại thời điểm để thống kê lượt truy cập.</p></details>
+</section>
+<script>
+const calendar = new URL('https://calendar.google.com/calendar/render');
+calendar.search = new URLSearchParams({
+  action:'TEMPLATE', text:'Giấc mơ Đức số 65 – EI Group',
+  dates:'20261219T123000Z/20261219T123000Z', details:location.origin
+});
+const link = document.querySelector('a[href="#lich"]');
+link.href = calendar;
+link.target = '_blank';
+</script>
+</body>
+</html>
