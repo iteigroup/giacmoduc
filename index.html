@@ -29,6 +29,7 @@ article p{max-width:495px;font-size:17px}
 time{display:block;margin:24px 0;font-weight:bold;font-size:18px}
 time strong{color:#d41628}
 .cta{display:inline-flex;padding:17px 25px;border-radius:40px;background:#114fc7;color:white;font-size:16px;box-shadow:0 8px 18px #0947c426}
+button.cta{border:0;cursor:pointer;font-weight:600}
 .cta:hover{background:#083893;text-decoration:none}
 .note{font-size:14px;margin:15px 0 0}
 main img{width:100%;border-radius:30px;display:block}
@@ -88,13 +89,13 @@ M1234 46H1303Q1354 46 1354 105Q1354 166 1303 166L1269 162V216H1234ZM1269 77V133H
 </header>
 <main>
 <article>
-<small>TRỰC TUYẾN QUA ZOOM</small>
+<small>TRỰC TUYẾN QUA GOOGLE MEET</small>
 <h1>Giấc mơ Đức <b>Số 65</b><span>Hành trình đến Đức</span></h1>
 <em>Niềm tin từ những thành công</em>
 <p>Học nghề hay đi làm tại Đức? Cùng chuyên gia và học viên đang sống tại Đức tìm hiểu hai lộ trình qua những câu chuyện thực tế.</p>
 <time datetime="2026-12-19T19:30:00+07:00"><strong>19h30</strong> · Thứ Bảy, 19/12/2026</time>
-<a class="cta" href="#tham-du">Lưu lịch Google Calendar →</a>
-<p class="note">Giờ Việt Nam · Đường dẫn đăng ký đang được cập nhật.</p>
+<form action="/meet" method="post" target="_blank" rel="noopener"><button class="cta">Tham gia Google Meet →</button></form>
+<p class="note">Giờ Việt Nam · Đang chờ link phòng họp. Nút hiện mở trang chủ Google Meet.</p>
 </article>
 <img src="/students.png" alt="Đầu bếp và kỹ thuật viên trước Cổng Brandenburg tại Berlin">
 </main>
@@ -123,16 +124,16 @@ M1234 46H1303Q1354 46 1354 105Q1354 166 1303 166L1269 162V216H1234ZM1269 77V133H
 <li>Phụ huynh quan tâm đến du học nghề Đức.</li>
 <li>Sinh viên và người đã tốt nghiệp cao đẳng, đại học.</li>
 </ul>
-<p>Chương trình diễn ra trực tuyến qua Zoom lúc 19h30 ngày 19/12/2026 (giờ Việt Nam).</p>
+<p>Chương trình diễn ra trực tuyến qua Google Meet lúc 19h30 ngày 19/12/2026 (giờ Việt Nam).</p>
 <a class="cta" href="#">Lưu lịch Google Calendar →</a>
 </section>
 <script>
 const calendar = new URL('https://calendar.google.com/calendar/render');
 calendar.search = new URLSearchParams({
   action:'TEMPLATE', text:'Giấc mơ Đức số 65 – Hành trình đến Đức',
-  dates:'20261219T123000Z/20261219T123000Z', location:'Zoom', details:location.origin
+  dates:'20261219T123000Z/20261219T123000Z', location:'Google Meet', details:location.origin
 });
-for (const link of document.querySelectorAll('.cta')) {
+for (const link of document.querySelectorAll('a.cta')) {
   link.href = calendar;
   link.target = '_blank';
   link.rel = 'noopener';
