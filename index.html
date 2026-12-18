@@ -31,7 +31,11 @@ time{display:block;margin:24px 0;font-weight:bold;font-size:18px}
 time strong{color:#d41628}
 .cta{display:inline-flex;padding:17px 25px;border-radius:40px;background:#114fc7;color:white;font-size:16px;box-shadow:0 8px 18px #0947c426}
 .cta:hover{background:#083893;text-decoration:none}
-.note{font-size:14px;margin:15px 0 0}
+#countdown{margin:0 0 22px;max-width:360px}
+#status{font-size:15px;font-weight:bold;color:#00734a;margin:0 0 10px}
+#timer:not([hidden]){display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#timer span{display:grid;gap:3px;text-align:center;border-radius:12px;padding:10px 0;background:#e5efff;color:#334e78;font-size:13px}
+#timer b{font-size:clamp(24px,3vw,32px);font-variant-numeric:tabular-nums;color:#092d83}
 main img{width:100%;border-radius:30px;display:block}
 section{border-top:1px solid #cdddeb;padding:36px 0 44px}
 h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.04em;color:#092d83;margin:0 0 26px}
@@ -55,7 +59,7 @@ h1{font-size:min(10.6vw,64px);margin-top:18px}
 small{font-size:11px;letter-spacing:1px}
 time,article p{font-size:16px}
 .cta{width:100%;justify-content:center}
-.note{text-align:center}
+#countdown{max-width:none}
 }
 </style>
 </head>
@@ -94,8 +98,17 @@ M1234 46H1303Q1354 46 1354 105Q1354 166 1303 166L1269 162V216H1234ZM1269 77V133H
 <em>Niềm tin từ những thành công</em>
 <p>Học nghề hay đi làm tại Đức? Cùng chuyên gia và học viên đang sống tại Đức tìm hiểu hai lộ trình qua những câu chuyện thực tế.</p>
 <time datetime="2026-12-19T19:30:00+07:00"><strong>19h30</strong> · Thứ Bảy, 19/12/2026</time>
+<div id="countdown" hidden>
+  <p id="status" role="status">Chương trình bắt đầu sau</p>
+  <div id="timer" role="timer" aria-labelledby="status">
+    <span><b></b>Ngày</span>
+    <span><b></b>Giờ</span>
+    <span><b></b>Phút</span>
+    <span><b></b>Giây</span>
+  </div>
+</div>
 <a class="cta" id="room" href="https://meet.google.com/dgo-khpv-yuj">Tham gia Google Meet →</a>
-<p class="note">Bấm nút trên để vào phòng họp khi đến giờ.</p>
+
 </article>
 <img src="/students.png" alt="Đầu bếp và kỹ thuật viên trước Cổng Brandenburg tại Berlin">
 </main>
@@ -128,6 +141,26 @@ M1234 46H1303Q1354 46 1354 105Q1354 166 1303 166L1269 162V216H1234ZM1269 77V133H
 <a class="cta" href="#">Lưu lịch Google Calendar →</a>
 </section>
 <script>
+const startTime = Date.parse(document.querySelector('time').dateTime);
+const digits = document.querySelectorAll('#timer b');
+function updateCountdown() {
+  const remaining = startTime - Date.now();
+  if (remaining <= 0) {
+    document.getElementById('timer').hidden = true;
+    document.getElementById('status').textContent = 'Đã đến giờ bắt đầu chương trình!';
+    return;
+  }
+  const seconds = Math.ceil(remaining / 1000);
+  const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
+                  Math.floor(seconds / 60) % 60, seconds % 60];
+  digits.forEach((digit, i) => {
+    digit.textContent = String(values[i]).padStart(2, '0');
+  });
+  setTimeout(updateCountdown, remaining % 1000 || 1000);
+}
+updateCountdown();
+document.getElementById('countdown').hidden = false;
+
 document.getElementById("room").addEventListener("click", () => {
   fetch("/meet", {method:"POST", redirect:"manual", keepalive:true}).catch(() => {});
 });
