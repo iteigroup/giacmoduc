@@ -6,7 +6,6 @@ const banner = await readFile(new URL('students.png', import.meta.url));
 
 createServer((req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  if (req.url.split('?')[0] === '/meet') return res.writeHead(410).end();
   if (req.method === 'GET' && req.url.split('?')[0] === '/')
     return res.writeHead(200, {'Content-Type':'text/html; charset=utf-8'}).end(html);
   if (req.method === 'GET' && req.url === '/students.png')
