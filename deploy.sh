@@ -20,6 +20,7 @@ fi
 if [[ -f "$site" ]] && cmp -s "$site" gokorea39.conf; then
     check '' index.html
     check students.png students.png
+    check korea39.png korea39.png
     echo "OK http://$domain/"
     exit 0
 fi
@@ -47,11 +48,12 @@ rollback() {
     unlink "$site" || true
     unlink "$root/index.html" || true
     unlink "$root/students.png" || true
+    unlink "$root/korea39.png" || true
     rmdir "$root"
     if [[ "${loaded:-}" == yes ]]; then systemctl reload nginx; fi
 }
 trap rollback EXIT
-install -m 644 index.html students.png "$root/"
+install -m 644 index.html students.png korea39.png "$root/"
 if [[ -n "${archive:-}" ]]; then mv "$previous" "$archive/site"; fi
 install -m 644 gokorea39.conf "$site"
 nginx -t
@@ -60,5 +62,6 @@ systemctl reload nginx
 sleep 1
 check '' index.html
 check students.png students.png
+check korea39.png korea39.png
 trap - EXIT
 echo "OK http://$domain/"
