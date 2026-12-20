@@ -8,7 +8,7 @@ createServer((req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'GET' && req.url.split('?')[0] === '/')
     return res.writeHead(200, {'Content-Type':'text/html; charset=utf-8'}).end(html);
-  if (req.method === 'GET' && req.url === '/students.png')
+  if (req.method === 'GET' && req.url.split('?')[0] === '/students.png')
     return res.writeHead(200, {'Content-Type':'image/png'}).end(banner);
   res.writeHead(404).end();
 }).listen(Number(process.env.PORT || 3000));
